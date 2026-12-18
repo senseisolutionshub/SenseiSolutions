@@ -5,7 +5,7 @@ export interface CatalogServiceItem {
   description: string;
   price: number;
   timeline: string;
-  category: 'Certification' | 'Trade Cert' | 'Website & Marketing' | 'Subsidised Loan';
+  category: 'Certification' | 'Trade Cert' | 'Govt Tenders' | 'Website & Marketing' | 'Subsidised Loan';
   imagePath: string;
   linkHash: string;
   availability: 'in stock';
@@ -20,8 +20,13 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
     id: 'fssai_state',
     metaId: 'SENSEI-FSSAI-STATE',
     name: 'FSSAI State License (FoSCoS & Blueprint)',
-    description:
-      'Complete FSSAI State Food Safety License filing via FoSCoS including FSMS plan, plant layout blueprint, Form-B preparation, and compliance advisory. Turnaround: 15-20 working days.',
+    description: [
+      '✓ Complete FSSAI State Food Safety License (Form-B) filing via FoSCoS portal',
+      '✓ Includes FSMS plan, plant layout blueprint & product category classification',
+      '✓ Food & water lab testing guidance and inspection readiness advisory',
+      '✓ Mandatory for food units with Rs. 12L–Rs. 20Cr annual turnover',
+      '✓ Turnaround: 15–20 working days',
+    ].join('\n'),
     price: 7500,
     timeline: '15–20 Days',
     category: 'Certification',
@@ -37,8 +42,13 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
     id: 'fssai_basic',
     metaId: 'SENSEI-FSSAI-BASIC',
     name: 'FSSAI Basic Food Registration',
-    description:
-      'Official FSSAI Basic Registration (Form A) for micro food businesses, home kitchens, and startups with turnover up to Rs. 12 Lakhs per year. Turnaround: 3-5 working days.',
+    description: [
+      '✓ Official 14-digit FSSAI Basic Registration (Form A) via FoSCoS',
+      '✓ Ideal for micro food businesses, cloud kitchens, home bakers & startups',
+      '✓ Valid for annual food turnover up to Rs. 12 Lakhs per year',
+      '✓ Essential for Swiggy, Zomato, Amazon & local retail onboarding',
+      '✓ Turnaround: 3–5 working days',
+    ].join('\n'),
     price: 1800,
     timeline: '3–5 Days',
     category: 'Certification',
@@ -54,8 +64,13 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
     id: 'gst_reg',
     metaId: 'SENSEI-GST-REG',
     name: 'GSTIN Registration + 1 Mo Return Filing',
-    description:
-      'Complete GSTIN registration for proprietorships, partnerships, LLPs, and Pvt Ltd companies including HSN/SAC setup and 1-month initial return filing support. Turnaround: 3-5 working days.',
+    description: [
+      '✓ Complete GSTIN registration for Proprietorship, Partnership, LLP & Pvt Ltd',
+      '✓ HSN/SAC code setup, invoice formatting & GST portal credentials',
+      '✓ Enables interstate sales, current bank accounts & payment gateways',
+      '✓ Includes 1-month initial GSTR-1 / GSTR-3B return filing support',
+      '✓ Turnaround: 3–5 working days',
+    ].join('\n'),
     price: 3000,
     timeline: '3–5 Days',
     category: 'Certification',
@@ -71,8 +86,13 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
     id: 'udyam',
     metaId: 'SENSEI-UDYAM-MSME',
     name: 'Udyam (MSME) Govt Registration',
-    description:
-      'Official Ministry of MSME Udyam Registration Certificate with QR verification, NIC code classification, and priority sector loan eligibility. Turnaround: 1-2 working days.',
+    description: [
+      '✓ Official Ministry of MSME Udyam Certificate with QR verification',
+      '✓ Accurate NIC business activity classification & MSME tier setup',
+      '✓ Unlocks Central & Tamil Nadu Govt loan subsidies & priority credit',
+      '✓ Enables 50% Trademark fee rebate & MSME Samadhaan payment protection',
+      '✓ Turnaround: 1–2 working days',
+    ].join('\n'),
     price: 1200,
     timeline: '1–2 Days',
     category: 'Certification',
@@ -88,8 +108,13 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
     id: 'dsc_token',
     metaId: 'SENSEI-DSC-CLASS3',
     name: 'Class 3 DSC USB Token (Signing + Encryption)',
-    description:
-      'CCA-licensed Class 3 Combo Digital Signature Certificate (Signing + Encryption) provisioned on a FIPS-compliant cryptographic USB hardware token. Legally valid under the IT Act, 2000 for secure electronic signing and encrypted data exchange across all Government portals (MCA, GST, Income Tax, EPFO, DGFT/IEC, GeM, e-Tendering & e-Procurement) as well as private and corporate online document authentication. Turnaround: 1-2 working days.',
+    description: [
+      '✓ CCA-licensed Class 3 Combo DSC supporting both Digital Signing & Encryption',
+      '✓ Provisioned on a FIPS-compliant cryptographic USB hardware token',
+      '✓ Legally valid under IT Act, 2000 for all Govt portals (MCA, GST, Income Tax, EPFO, DGFT/IEC, GeM & e-Tendering)',
+      '✓ Accepted for private & corporate online PDF signing, invoices & contracts',
+      '✓ Fast paperless video eKYC issuance & driver setup · Turnaround: 1–2 working days',
+    ].join('\n'),
     price: 5000,
     timeline: '1–2 Days',
     category: 'Certification',
@@ -105,8 +130,13 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
     id: 'iec',
     metaId: 'SENSEI-DGFT-IEC',
     name: 'Import Export Code (IEC) & DGFT Gate',
-    description:
-      'Official DGFT Import Export Code (IEC) registration with AD Code and export LUT advisory for international shipping and foreign trade. Turnaround: 2-3 working days.',
+    description: [
+      '✓ Official DGFT Import Export Code (IEC) certificate registration',
+      '✓ AD Code bank registration & customs port linking guidance',
+      '✓ Zero-rated export GST LUT advisory for international shipments',
+      '✓ Mandatory for cross-border trade, customs clearance & foreign remittance',
+      '✓ Turnaround: 2–3 working days',
+    ].join('\n'),
     price: 3500,
     timeline: '2–3 Days',
     category: 'Trade Cert',
@@ -119,11 +149,38 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
     fbProductCategory: 'business & industrial',
   },
   {
+    id: 'tn_govt_tenders',
+    metaId: 'SENSEI-TN-TENDERS',
+    name: 'Tamil Nadu Govt e-Tenders & Bid Filing (Highways, DRDA, Fisheries, TASMAC)',
+    description: [
+      '✓ Complete Tamil Nadu e-Procurement (tntenders.gov.in) bid filing across Highways, DRDA, Fisheries, TASMAC, PWD, TWAD & Municipalities',
+      '✓ Bidder enrollment, tender discovery, eligibility scrutiny & pre-bid query drafting',
+      '✓ Technical Cover compilation, Financial BoQ (.xls) formatting & checklist verification',
+      '✓ EMD/tender fee challan guidance, encrypted online bid upload & corrigendum tracking',
+      '✓ Includes DSC portal mapping (Mandatory Class 3 Combo DSC USB Token priced separately at ₹5,000) · Turnaround: 2–5 working days',
+    ].join('\n'),
+    price: 10000,
+    timeline: '2–5 Days',
+    category: 'Govt Tenders',
+    imagePath: '/catalog-images/tn-govt-tenders.jpg',
+    linkHash: '#compliances',
+    availability: 'in stock',
+    condition: 'new',
+    brand: 'Sensei Solutions',
+    googleProductCategory: 'Business & Industrial',
+    fbProductCategory: 'business & industrial',
+  },
+  {
     id: 'ecommerce',
     metaId: 'SENSEI-ECOM-WEB',
     name: 'Custom E-Commerce Store (UPI & Razorpay)',
-    description:
-      'Mobile-first custom e-commerce website and storefront integrated with Razorpay/Cashfree/UPI payments, product catalog, admin dashboard, and SSL hosting. Turnaround: 10-14 days.',
+    description: [
+      '✓ Mobile-first custom e-commerce website engineered for sub-1.2s load speed',
+      '✓ Integrated Indian payment gateways: Razorpay, Cashfree, PhonePe & instant UPI',
+      '✓ Full product catalog, inventory & order management admin dashboard',
+      '✓ Includes 1-year SSL cloud hosting, zero commissions & WhatsApp order alerts',
+      '✓ Turnaround: 10–14 days',
+    ].join('\n'),
     price: 24000,
     timeline: '10–14 Days',
     category: 'Website & Marketing',
@@ -139,8 +196,13 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
     id: 'whatsapp_api',
     metaId: 'SENSEI-WA-API',
     name: 'WhatsApp Cloud API & Digital Marketing',
-    description:
-      'Meta-approved WhatsApp Cloud API setup, interactive product catalog integration, automated inquiry replies, broadcast templates, and local SEO setup. Turnaround: 3-5 working days.',
+    description: [
+      '✓ Official Meta-approved WhatsApp Cloud API setup & account verification',
+      '✓ Interactive product catalog integration & automated inquiry auto-replies',
+      '✓ Pre-approved broadcast message templates & multi-agent team dashboard',
+      '✓ Local SEO & Google Business Profile optimization with CRM/Sheets lead sync',
+      '✓ Turnaround: 3–5 working days',
+    ].join('\n'),
     price: 6500,
     timeline: '3–5 Days',
     category: 'Website & Marketing',
@@ -156,8 +218,13 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
     id: 'pmfme_pmegp',
     metaId: 'SENSEI-DPR-PMFME-PMEGP',
     name: 'PMFME / PMEGP Bankable DPR & Portal Filing',
-    description:
-      'Complete 5-year bankable Detailed Project Report (DPR), CMA data, and Central Govt portal filing for PMFME (35% subsidy) and PMEGP (15%-35% subsidy). Turnaround: 7-14 days.',
+    description: [
+      '✓ Complete 5-year bankable Detailed Project Report (DPR) & CMA financial data',
+      '✓ Central Govt portal filing for PMFME (35% food subsidy up to Rs. 10L) & PMEGP (15%–35% subsidy)',
+      '✓ Machinery quotation validation, DSCR/IRR projections & bank appraisal alignment',
+      '✓ End-to-end KVIC, DIC & PSU bank coordination through loan sanction',
+      '✓ Turnaround: 7–14 days',
+    ].join('\n'),
     price: 15000,
     timeline: '7–14 Days',
     category: 'Subsidised Loan',
@@ -173,8 +240,13 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
     id: 'tn_needs_aabcs',
     metaId: 'SENSEI-DPR-NEEDS-AABCS',
     name: 'TN NEEDS / AABCS DPR, DIC & TIIC Liaison',
-    description:
-      'End-to-end Tamil Nadu State NEEDS (25% subsidy + 3% interest subvention) and AABCS (35% subsidy + 6% interest subvention) DPR, DIC/TIIC coordination. Turnaround: 10-15 days.',
+    description: [
+      '✓ End-to-end Tamil Nadu NEEDS (25% subsidy + 3% interest subvention up to Rs. 75L)',
+      '✓ Complete Tamil Nadu AABCS (35% subsidy + 6% interest subvention up to Rs. 1.50 Cr for SC/ST)',
+      '✓ Bank-ready 5-year DPR, CMA projections & machinery feasibility report',
+      '✓ Full DIC, TIIC & Task Force committee presentation and bank sanction liaison',
+      '✓ Turnaround: 10–15 days',
+    ].join('\n'),
     price: 15000,
     timeline: '10–15 Days',
     category: 'Subsidised Loan',
@@ -190,8 +262,13 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
     id: 'tn_uyegp_mudra',
     metaId: 'SENSEI-DPR-UYEGP-MUDRA',
     name: 'TN UYEGP / MUDRA / CGTMSE Project Report',
-    description:
-      'Bank-ready project report and application support for Tamil Nadu UYEGP (25% subsidy), PMMY MUDRA (up to Rs. 20L), and CGTMSE collateral-free loans. Turnaround: 5-7 days.',
+    description: [
+      '✓ Bank-ready Detailed Project Report (DPR) & CMA financial statements',
+      '✓ Supports Tamil Nadu UYEGP (25% capital subsidy up to Rs. 3.75L via DIC)',
+      '✓ Covers PMMY MUDRA collateral-free loans up to Rs. 20 Lakhs (Shishu/Kishore/Tarun Plus)',
+      '✓ Includes CGTMSE collateral-free credit guarantee structuring up to Rs. 5 Crore',
+      '✓ Turnaround: 5–7 days',
+    ].join('\n'),
     price: 15000,
     timeline: '5–7 Days',
     category: 'Subsidised Loan',

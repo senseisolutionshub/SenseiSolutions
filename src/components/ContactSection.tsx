@@ -273,6 +273,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialService }
                     <option value="Class 3 DSC USB Token (Signing + Encryption)">
                       Class 3 DSC USB Token (Signing + Encryption — ₹5,000)
                     </option>
+                    <option value="Tamil Nadu Govt e-Tenders (Highways, DRDA, Fisheries, TASMAC)">
+                      Tamil Nadu Govt e-Tenders (Highways, DRDA, Fisheries, TASMAC — ₹10,000 · DSC Separate)
+                    </option>
                     <option value="Trademark, ISO & Company Incorporation">
                       Trademark (TM), ISO 9001/22000 & Company Registration
                     </option>

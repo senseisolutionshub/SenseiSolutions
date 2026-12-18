@@ -209,6 +209,21 @@ export const PackageEstimator: React.FC<PackageEstimatorProps> = ({ onBookCustom
               ))}
             </div>
 
+            {selectedIds.includes('tn_govt_tenders') && !selectedIds.includes('dsc_token') && (
+              <div className="bg-amber-500/10 border border-amber-400/30 rounded-lg p-3 flex items-center justify-between gap-2.5 text-[11px]">
+                <span className="text-amber-200 leading-snug">
+                  TN Govt e-Tenders require a Class 3 DSC USB Token (Signing + Encryption) — billed separately at ₹5,000.
+                </span>
+                <button
+                  type="button"
+                  onClick={() => toggleService('dsc_token')}
+                  className="px-2.5 py-1.5 font-semibold text-slate-900 bg-amber-300 hover:bg-amber-200 rounded-md whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                >
+                  + Add DSC (₹5,000)
+                </button>
+              </div>
+            )}
+
             {/* Calculations */}
             <div className="border-t border-slate-800 pt-4 space-y-2 text-xs">
               <div className="flex justify-between text-slate-400">

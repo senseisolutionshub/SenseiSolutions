@@ -1,14 +1,14 @@
 {
   "brand": "Sensei Solutions",
   "currency": "INR",
-  "version": "9100fbce49be7a44",
-  "updatedAt": "2026-12-15T04:28:09.447Z",
-  "totalItems": 11,
+  "version": "896ffb65acd34615",
+  "updatedAt": "2026-12-15T16:55:47.211Z",
+  "totalItems": 12,
   "items": [
     {
       "id": "SENSEI-FSSAI-STATE",
       "title": "FSSAI State License (FoSCoS & Blueprint)",
-      "description": "Complete FSSAI State Food Safety License filing via FoSCoS including FSMS plan, plant layout blueprint, Form-B preparation, and compliance advisory. Turnaround: 15-20 working days.",
+      "description": "✓ Complete FSSAI State Food Safety License (Form-B) filing via FoSCoS portal\n✓ Includes FSMS plan, plant layout blueprint & product category classification\n✓ Food & water lab testing guidance and inspection readiness advisory\n✓ Mandatory for food units with Rs. 12L–Rs. 20Cr annual turnover\n✓ Turnaround: 15–20 working days",
       "availability": "in stock",
       "condition": "new",
       "price": "7500.00 INR",
@@ -23,7 +23,7 @@
     {
       "id": "SENSEI-FSSAI-BASIC",
       "title": "FSSAI Basic Food Registration",
-      "description": "Official FSSAI Basic Registration (Form A) for micro food businesses, home kitchens, and startups with turnover up to Rs. 12 Lakhs per year. Turnaround: 3-5 working days.",
+      "description": "✓ Official 14-digit FSSAI Basic Registration (Form A) via FoSCoS\n✓ Ideal for micro food businesses, cloud kitchens, home bakers & startups\n✓ Valid for annual food turnover up to Rs. 12 Lakhs per year\n✓ Essential for Swiggy, Zomato, Amazon & local retail onboarding\n✓ Turnaround: 3–5 working days",
       "availability": "in stock",
       "condition": "new",
       "price": "1800.00 INR",
@@ -38,7 +38,7 @@
     {
       "id": "SENSEI-GST-REG",
       "title": "GSTIN Registration + 1 Mo Return Filing",
-      "description": "Complete GSTIN registration for proprietorships, partnerships, LLPs, and Pvt Ltd companies including HSN/SAC setup and 1-month initial return filing support. Turnaround: 3-5 working days.",
+      "description": "✓ Complete GSTIN registration for Proprietorship, Partnership, LLP & Pvt Ltd\n✓ HSN/SAC code setup, invoice formatting & GST portal credentials\n✓ Enables interstate sales, current bank accounts & payment gateways\n✓ Includes 1-month initial GSTR-1 / GSTR-3B return filing support\n✓ Turnaround: 3–5 working days",
       "availability": "in stock",
       "condition": "new",
       "price": "3000.00 INR",
@@ -53,7 +53,7 @@
     {
       "id": "SENSEI-UDYAM-MSME",
       "title": "Udyam (MSME) Govt Registration",
-      "description": "Official Ministry of MSME Udyam Registration Certificate with QR verification, NIC code classification, and priority sector loan eligibility. Turnaround: 1-2 working days.",
+      "description": "✓ Official Ministry of MSME Udyam Certificate with QR verification\n✓ Accurate NIC business activity classification & MSME tier setup\n✓ Unlocks Central & Tamil Nadu Govt loan subsidies & priority credit\n✓ Enables 50% Trademark fee rebate & MSME Samadhaan payment protection\n✓ Turnaround: 1–2 working days",
       "availability": "in stock",
       "condition": "new",
       "price": "1200.00 INR",
@@ -68,7 +68,7 @@
     {
       "id": "SENSEI-DSC-CLASS3",
       "title": "Class 3 DSC USB Token (Signing + Encryption)",
-      "description": "CCA-licensed Class 3 Combo Digital Signature Certificate (Signing + Encryption) provisioned on a FIPS-compliant cryptographic USB hardware token. Legally valid under the IT Act, 2000 for secure electronic signing and encrypted data exchange across all Government portals (MCA, GST, Income Tax, EPFO, DGFT/IEC, GeM, e-Tendering & e-Procurement) as well as private and corporate online document authentication. Turnaround: 1-2 working days.",
+      "description": "✓ CCA-licensed Class 3 Combo DSC supporting both Digital Signing & Encryption\n✓ Provisioned on a FIPS-compliant cryptographic USB hardware token\n✓ Legally valid under IT Act, 2000 for all Govt portals (MCA, GST, Income Tax, EPFO, DGFT/IEC, GeM & e-Tendering)\n✓ Accepted for private & corporate online PDF signing, invoices & contracts\n✓ Fast paperless video eKYC issuance & driver setup · Turnaround: 1–2 working days",
       "availability": "in stock",
       "condition": "new",
       "price": "5000.00 INR",
@@ -83,7 +83,7 @@
     {
       "id": "SENSEI-DGFT-IEC",
       "title": "Import Export Code (IEC) & DGFT Gate",
-      "description": "Official DGFT Import Export Code (IEC) registration with AD Code and export LUT advisory for international shipping and foreign trade. Turnaround: 2-3 working days.",
+      "description": "✓ Official DGFT Import Export Code (IEC) certificate registration\n✓ AD Code bank registration & customs port linking guidance\n✓ Zero-rated export GST LUT advisory for international shipments\n✓ Mandatory for cross-border trade, customs clearance & foreign remittance\n✓ Turnaround: 2–3 working days",
       "availability": "in stock",
       "condition": "new",
       "price": "3500.00 INR",
@@ -96,9 +96,24 @@
       "custom_label_1": "2–3 Days"
     },
     {
+      "id": "SENSEI-TN-TENDERS",
+      "title": "Tamil Nadu Govt e-Tenders & Bid Filing (Highways, DRDA, Fisheries, TASMAC)",
+      "description": "✓ Complete Tamil Nadu e-Procurement (tntenders.gov.in) bid filing across Highways, DRDA, Fisheries, TASMAC, PWD, TWAD & Municipalities\n✓ Bidder enrollment, tender discovery, eligibility scrutiny & pre-bid query drafting\n✓ Technical Cover compilation, Financial BoQ (.xls) formatting & checklist verification\n✓ EMD/tender fee challan guidance, encrypted online bid upload & corrigendum tracking\n✓ Includes DSC portal mapping (Mandatory Class 3 Combo DSC USB Token priced separately at ₹5,000) · Turnaround: 2–5 working days",
+      "availability": "in stock",
+      "condition": "new",
+      "price": "10000.00 INR",
+      "link": "http://localhost:3000/#compliances",
+      "image_link": "http://localhost:3000/catalog-images/tn-govt-tenders.jpg",
+      "brand": "Sensei Solutions",
+      "google_product_category": "Business & Industrial",
+      "fb_product_category": "business & industrial",
+      "custom_label_0": "Govt Tenders",
+      "custom_label_1": "2–5 Days"
+    },
+    {
       "id": "SENSEI-ECOM-WEB",
       "title": "Custom E-Commerce Store (UPI & Razorpay)",
-      "description": "Mobile-first custom e-commerce website and storefront integrated with Razorpay/Cashfree/UPI payments, product catalog, admin dashboard, and SSL hosting. Turnaround: 10-14 days.",
+      "description": "✓ Mobile-first custom e-commerce website engineered for sub-1.2s load speed\n✓ Integrated Indian payment gateways: Razorpay, Cashfree, PhonePe & instant UPI\n✓ Full product catalog, inventory & order management admin dashboard\n✓ Includes 1-year SSL cloud hosting, zero commissions & WhatsApp order alerts\n✓ Turnaround: 10–14 days",
       "availability": "in stock",
       "condition": "new",
       "price": "24000.00 INR",
@@ -113,7 +128,7 @@
     {
       "id": "SENSEI-WA-API",
       "title": "WhatsApp Cloud API & Digital Marketing",
-      "description": "Meta-approved WhatsApp Cloud API setup, interactive product catalog integration, automated inquiry replies, broadcast templates, and local SEO setup. Turnaround: 3-5 working days.",
+      "description": "✓ Official Meta-approved WhatsApp Cloud API setup & account verification\n✓ Interactive product catalog integration & automated inquiry auto-replies\n✓ Pre-approved broadcast message templates & multi-agent team dashboard\n✓ Local SEO & Google Business Profile optimization with CRM/Sheets lead sync\n✓ Turnaround: 3–5 working days",
       "availability": "in stock",
       "condition": "new",
       "price": "6500.00 INR",
@@ -128,7 +143,7 @@
     {
       "id": "SENSEI-DPR-PMFME-PMEGP",
       "title": "PMFME / PMEGP Bankable DPR & Portal Filing",
-      "description": "Complete 5-year bankable Detailed Project Report (DPR), CMA data, and Central Govt portal filing for PMFME (35% subsidy) and PMEGP (15%-35% subsidy). Turnaround: 7-14 days.",
+      "description": "✓ Complete 5-year bankable Detailed Project Report (DPR) & CMA financial data\n✓ Central Govt portal filing for PMFME (35% food subsidy up to Rs. 10L) & PMEGP (15%–35% subsidy)\n✓ Machinery quotation validation, DSCR/IRR projections & bank appraisal alignment\n✓ End-to-end KVIC, DIC & PSU bank coordination through loan sanction\n✓ Turnaround: 7–14 days",
       "availability": "in stock",
       "condition": "new",
       "price": "15000.00 INR",
@@ -143,7 +158,7 @@
     {
       "id": "SENSEI-DPR-NEEDS-AABCS",
       "title": "TN NEEDS / AABCS DPR, DIC & TIIC Liaison",
-      "description": "End-to-end Tamil Nadu State NEEDS (25% subsidy + 3% interest subvention) and AABCS (35% subsidy + 6% interest subvention) DPR, DIC/TIIC coordination. Turnaround: 10-15 days.",
+      "description": "✓ End-to-end Tamil Nadu NEEDS (25% subsidy + 3% interest subvention up to Rs. 75L)\n✓ Complete Tamil Nadu AABCS (35% subsidy + 6% interest subvention up to Rs. 1.50 Cr for SC/ST)\n✓ Bank-ready 5-year DPR, CMA projections & machinery feasibility report\n✓ Full DIC, TIIC & Task Force committee presentation and bank sanction liaison\n✓ Turnaround: 10–15 days",
       "availability": "in stock",
       "condition": "new",
       "price": "15000.00 INR",
@@ -158,7 +173,7 @@
     {
       "id": "SENSEI-DPR-UYEGP-MUDRA",
       "title": "TN UYEGP / MUDRA / CGTMSE Project Report",
-      "description": "Bank-ready project report and application support for Tamil Nadu UYEGP (25% subsidy), PMMY MUDRA (up to Rs. 20L), and CGTMSE collateral-free loans. Turnaround: 5-7 days.",
+      "description": "✓ Bank-ready Detailed Project Report (DPR) & CMA financial statements\n✓ Supports Tamil Nadu UYEGP (25% capital subsidy up to Rs. 3.75L via DIC)\n✓ Covers PMMY MUDRA collateral-free loans up to Rs. 20 Lakhs (Shishu/Kishore/Tarun Plus)\n✓ Includes CGTMSE collateral-free credit guarantee structuring up to Rs. 5 Crore\n✓ Turnaround: 5–7 days",
       "availability": "in stock",
       "condition": "new",
       "price": "15000.00 INR",

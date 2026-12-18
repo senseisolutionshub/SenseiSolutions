@@ -1,10 +1,11 @@
 import React, { useState, useId, useEffect } from 'react';
-import { Calculator, ArrowRight, CheckCircle2, MessageSquare, HelpCircle } from 'lucide-react';
+import { Calculator, ArrowRight, CheckCircle2, MessageSquare, HelpCircle, ChevronDown } from 'lucide-react';
 
 export type CalculatorSchemeId = 'pmfme' | 'pmegp' | 'needs' | 'aabcs' | 'uyegp' | 'tn_msme';
 
 interface PmfmeCalculatorProps {
   selectedSchemeId?: CalculatorSchemeId;
+  openTrigger?: number;
   onSelectProjectForConsultation: (details: {
     schemeName: string;
     machineryCost: number;
@@ -176,12 +177,14 @@ const SECTORS_BY_SCHEME: Record<CalculatorSchemeId, string[]> = {
 
 export const PmfmeCalculator: React.FC<PmfmeCalculatorProps> = ({
   selectedSchemeId,
+  openTrigger = 0,
   onSelectProjectForConsultation,
 }) => {
   const machineryInputId = useId();
   const civilInputId = useId();
   const utilitiesInputId = useId();
 
+  const [isOpen, setIsOpen] = useState(false);
   const [schemeId, setSchemeId] = useState<CalculatorSchemeId>(selectedSchemeId || 'pmfme');
   const [category, setCategory] = useState<string>(SECTORS_BY_SCHEME.pmfme[0]);
   const [machineryCost, setMachineryCost] = useState<number>(1500000);
@@ -207,6 +210,12 @@ export const PmfmeCalculator: React.FC<PmfmeCalculatorProps> = ({
       applySchemeDefaults(selectedSchemeId);
     }
   }, [selectedSchemeId]);
+
+  useEffect(() => {
+    if (openTrigger > 0) {
+      setIsOpen(true);
+    }
+  }, [openTrigger]);
 
   const activeConfig = SCHEME_CONFIGS[schemeId];
   const rawProjectCost = machineryCost + civilCost + utilitiesCost;
@@ -323,46 +332,86 @@ export const PmfmeCalculator: React.FC<PmfmeCalculatorProps> = ({
   };
 
   return (
-    <section id="pmfme-calculator" className="py-14 sm:py-20 bg-emerald-50/70 backdrop-blur-md border-b border-emerald-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-8">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-900 bg-emerald-100/90 px-2.5 py-1 rounded border border-emerald-300/70">
-            <Calculator className="w-3.5 h-3.5 text-emerald-700" />
-            <span>Central & Tamil Nadu Government Scheme Simulator</span>
+    <section
+      id="pmfme-calculator"
+      className="py-8 sm:py-10 bg-emerald-50/75 backdrop-blur-md border-b border-emerald-200/80"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        {/* Compact Section Header & Collapsible Trigger */}
+        <div className="bg-white/95 border border-emerald-200/80 rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-900 bg-emerald-100/90 px-2.5 py-1 rounded border border-emerald-300/70">
+              <Calculator className="w-3.5 h-3.5 text-emerald-700" />
+              <span>Central & Tamil Nadu Scheme Simulator</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mt-2.5">
+              Multi-Scheme Loan & Subsidy Calculator
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              Simulate capital grant, promoter margin, and monthly EMI across{' '}
+              <strong className="text-slate-800">PMFME, PMEGP, NEEDS, AABCS, UYEGP & TN MSME</strong>.
+            </p>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-3">
-            Multi-Scheme Loan & Subsidy Calculator
-          </h2>
-          <p className="text-sm sm:text-base text-slate-700 mt-2">
-            Switch between <strong className="text-slate-900">PMFME, PMEGP, NEEDS, AABCS, UYEGP & TN MSME Capital Subsidy</strong> to simulate your exact capital grant, promoter margin, and bank term loan.
-          </p>
-        </div>
 
-        {/* Scheme Selector Strip */}
-        <div className="mb-8 grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap gap-2">
-          {(Object.keys(SCHEME_CONFIGS) as CalculatorSchemeId[]).map((id) => {
-            const cfg = SCHEME_CONFIGS[id];
-            const isSelected = schemeId === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => applySchemeDefaults(id)}
-                className={`px-3.5 py-2.5 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
-                  isSelected
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-                    : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-500 hover:text-emerald-800'
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {!isOpen &&
+              (['pmfme', 'pmegp', 'needs', 'aabcs'] as CalculatorSchemeId[]).map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => {
+                    applySchemeDefaults(id);
+                    setIsOpen(true);
+                  }}
+                  className="px-2.5 py-2 text-xs font-semibold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors cursor-pointer"
+                >
+                  {SCHEME_CONFIGS[id].shortLabel.split(' ')[0]}
+                </button>
+              ))}
+
+            <button
+              type="button"
+              onClick={() => setIsOpen((prev) => !prev)}
+              aria-expanded={isOpen}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer shadow-xs"
+            >
+              <Calculator className="w-3.5 h-3.5 text-emerald-400" />
+              <span>{isOpen ? 'Collapse Calculator' : 'Open Loan Calculator'}</span>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-200 ${
+                  isOpen ? 'rotate-180' : ''
                 }`}
-              >
-                {cfg.shortLabel}
-              </button>
-            );
-          })}
+              />
+            </button>
+          </div>
         </div>
 
-        {/* Calculator Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {isOpen && (
+          <div className="space-y-6">
+            {/* Scheme Selector Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap gap-2">
+              {(Object.keys(SCHEME_CONFIGS) as CalculatorSchemeId[]).map((id) => {
+                const cfg = SCHEME_CONFIGS[id];
+                const isSelected = schemeId === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => applySchemeDefaults(id)}
+                    className={`px-3.5 py-2 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                        : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-500 hover:text-emerald-800'
+                    }`}
+                  >
+                    {cfg.shortLabel}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Calculator Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Controls Column */}
           <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
@@ -693,6 +742,8 @@ export const PmfmeCalculator: React.FC<PmfmeCalculatorProps> = ({
             </div>
           </div>
         </div>
+          </div>
+        )}
       </div>
     </section>
   );

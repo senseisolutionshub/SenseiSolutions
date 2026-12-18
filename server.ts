@@ -47,24 +47,35 @@ async function startServer() {
 
   const getExporter = async (): Promise<MetaExporterModule> => {
     if (!isProduction && viteServer) {
+      for (const filePath of [
+        path.resolve('src/data/catalogData.ts'),
+        path.resolve('src/utils/metaCatalogExport.ts'),
+      ]) {
+        const modNode = viteServer.moduleGraph.getModuleById(filePath);
+        if (modNode) {
+          viteServer.moduleGraph.invalidateModule(modNode);
+        }
+      }
       const mod = await viteServer.ssrLoadModule('/src/utils/metaCatalogExport.ts');
       return mod as unknown as MetaExporterModule;
     }
     return staticMetaExporter;
   };
 
-  const syncIfCatalogChanged = async (baseUrl?: string, force = false) => {
+  const syncIfCatalogChanged = async (_requestBaseUrl?: string, force = false) => {
     const exporter = await getExporter();
-    const origin = exporter.normalizeBaseUrl(baseUrl || process.env.PUBLIC_BASE_URL);
-    const payload = exporter.buildMetaCatalogPayload(origin);
+    const canonicalOrigin = exporter.normalizeBaseUrl(
+      process.env.PUBLIC_BASE_URL || 'https://senseisolutions.in'
+    );
+    const payload = exporter.buildMetaCatalogPayload(canonicalOrigin);
 
     if (force || lastWrittenVersion !== payload.version) {
       if (!isProduction) {
-        await writeStaticMetaCatalogFiles(path.resolve('public'), origin, exporter);
+        await writeStaticMetaCatalogFiles(path.resolve('public'), canonicalOrigin, exporter);
       }
       lastWrittenVersion = payload.version;
       const syncResult = await syncCatalogWithMeta({
-        baseUrl: origin,
+        baseUrl: canonicalOrigin,
         force,
         exporter,
       });

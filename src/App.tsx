@@ -27,6 +27,7 @@ export default function App() {
   }>({});
   const [selectedCalculatorScheme, setSelectedCalculatorScheme] =
     useState<CalculatorSchemeId>('pmfme');
+  const [calculatorOpenTrigger, setCalculatorOpenTrigger] = useState(0);
 
   const handleOpenConsultation = (serviceName?: string, details?: string) => {
     setModalInitialData({
@@ -45,10 +46,13 @@ export default function App() {
 
   const handleSimulateScheme = (calculatorId: CalculatorSchemeId) => {
     setSelectedCalculatorScheme(calculatorId);
-    const el = document.getElementById('pmfme-calculator');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    setCalculatorOpenTrigger((c) => c + 1);
+    setTimeout(() => {
+      const el = document.getElementById('pmfme-calculator');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 60);
   };
 
   const handleInquireScheme = (scheme: LoanScheme) => {
@@ -128,6 +132,7 @@ export default function App() {
         {/* Multi-Scheme Subsidised Loan & Subsidy Calculator */}
         <PmfmeCalculator
           selectedSchemeId={selectedCalculatorScheme}
+          openTrigger={calculatorOpenTrigger}
           onSelectProjectForConsultation={handleSelectProjectFromCalculator}
         />
 

@@ -15,6 +15,7 @@ const SERVICE_OPTIONS = [
   'FSSAI Food Safety Licensing (State / Central)',
   'GSTIN Registration & Udyam Certificate',
   'Class 3 DSC USB Token (Signing + Encryption)',
+  'Tamil Nadu Govt e-Tenders (Highways, DRDA, Fisheries, TASMAC) — ₹10,000 (DSC Separate)',
   'Trademark, ISO & Company Incorporation',
   'Import Export Code (IEC) & Foreign Trade',
   'Custom E-Commerce Store with UPI & Razorpay',

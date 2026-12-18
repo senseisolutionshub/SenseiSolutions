@@ -96,7 +96,8 @@ const ServiceShareButton: React.FC<ServiceShareButtonProps> = ({
 
   const shareUrl = getServiceShareUrl(service);
   const shareTitle = `${service.title} | Sensei Solutions`;
-  const shareText = `${service.title}${priceLabel ? ` (${priceLabel})` : ''} — ${service.shortDesc}\n\nView full scope & checklist:\n${shareUrl}`;
+  const formattedPoints = service.shortDescPoints.map((pt) => `✓ ${pt}`).join('\n');
+  const shareText = `${service.title}${priceLabel ? ` (${priceLabel})` : ''}\n${formattedPoints}\n\nView full scope & checklist:\n${shareUrl}`;
   const whatsappShareHref = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
   const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
@@ -115,7 +116,7 @@ const ServiceShareButton: React.FC<ServiceShareButtonProps> = ({
     try {
       await navigator.share({
         title: shareTitle,
-        text: `${service.title}${priceLabel ? ` (${priceLabel})` : ''} — ${service.shortDesc}`,
+        text: `${service.title}${priceLabel ? ` (${priceLabel})` : ''}\n${formattedPoints}`,
         url: shareUrl,
       });
       setMenuOpen(false);
@@ -315,15 +316,11 @@ export const ServicesBento: React.FC<ServicesBentoProps> = ({ onSelectService })
               </span>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              {service.shortDesc}
-            </p>
-
-            <ul className="space-y-1.5 pt-1 text-xs text-slate-700">
-              {service.benefits.slice(0, 3).map((benefit, bIdx) => (
-                <li key={bIdx} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>{benefit}</span>
+            <ul className="space-y-2 pt-1 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+              {service.shortDescPoints.map((point, pIdx) => (
+                <li key={pIdx} className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>{point}</span>
                 </li>
               ))}
             </ul>
@@ -412,7 +409,7 @@ export const ServicesBento: React.FC<ServicesBentoProps> = ({ onSelectService })
                     Statutory Certifications & Compliance Works
                   </h3>
                   <p className="text-xs text-slate-600">
-                    FSSAI Food Safety · GSTIN & Returns · Udyam MSME & DGFT IEC · Trademark & ISO · Class 3 DSC USB Token (Signing & Encryption)
+                    FSSAI Food Safety · GSTIN & Returns · Udyam MSME & DGFT IEC · Trademark & ISO · Class 3 DSC USB Token · TN Govt e-Tenders
                   </p>
                 </div>
               </div>
@@ -511,9 +508,42 @@ export const ServicesBento: React.FC<ServicesBentoProps> = ({ onSelectService })
                 />
               </div>
 
-              <p className="text-sm text-slate-700 leading-relaxed">
-                {expandedService.fullDesc}
-              </p>
+              <div className="space-y-2">
+                <div className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                  Service Overview & Key Highlights
+                </div>
+                <ul className="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  {expandedService.fullDescPoints.map((point, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {expandedService.id === 'tn-govt-tenders' && (
+                <div className="bg-amber-50/90 border border-amber-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="text-xs text-amber-950 space-y-0.5">
+                    <div className="font-bold">
+                      Mandatory Class 3 DSC USB Token (Signing + Encryption) — Priced Separately (₹5,000)
+                    </div>
+                    <p className="text-amber-900/85">
+                      Required for bidder authentication, document signing, and BoQ encryption on tntenders.gov.in. If you do not already hold a valid Class 3 Combo DSC, we issue and map it separately for ₹5,000.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const dsc = SERVICES_DATA.find((s) => s.id === 'dsc-token');
+                      if (dsc) setExpandedService(dsc);
+                    }}
+                    className="px-3 py-1.5 text-xs font-semibold text-amber-950 bg-white hover:bg-amber-100 border border-amber-300 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    View DSC Token (₹5,000)
+                  </button>
+                </div>
+              )}
 
               {/* Turnaround & Key Deliverables */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -522,10 +552,10 @@ export const ServicesBento: React.FC<ServicesBentoProps> = ({ onSelectService })
                     <FileCheck className="w-4 h-4 text-emerald-600" />
                     <span>Key Deliverables</span>
                   </div>
-                  <ul className="space-y-1.5 text-xs text-slate-600">
+                  <ul className="space-y-1.5 text-xs text-slate-700">
                     {expandedService.deliverables.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-1.5">
-                        <span className="text-emerald-600 font-bold">·</span>
+                      <li key={idx} className="flex items-start gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}

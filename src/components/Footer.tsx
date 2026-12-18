@@ -150,6 +150,11 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
+                <a href="#compliances" className="hover:text-white transition-colors">
+                  Tamil Nadu Govt e-Tenders
+                </a>
+              </li>
+              <li>
                 <a href="#web-marketing" className="hover:text-white transition-colors">
                   Custom E-Commerce Stores
                 </a>

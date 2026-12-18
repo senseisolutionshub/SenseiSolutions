@@ -1,5 +1,6 @@
 import complianceAdvisoryImg from '../assets/images/compliance_advisory_1794337888343.jpg';
 import dscUsbTokenImg from '../assets/images/dsc_usb_token_1797308694782.jpg';
+import tnTendersDeskImg from '../assets/images/tn_tenders_desk_1797352177181.jpg';
 import ecommerceWebDevImg from '../assets/images/ecommerce_web_dev_1794337888847.jpg';
 import foodProcessingImg from '../assets/images/food_processing_pmfme_1794337887254.jpg';
 import heroBusinessGrowthImg from '../assets/images/hero_business_growth_1794337886858.jpg';
@@ -10,7 +11,9 @@ export interface ServiceItem {
   category: 'schemes' | 'compliance' | 'web' | 'automation';
   title: string;
   shortDesc: string;
+  shortDescPoints: string[];
   fullDesc: string;
+  fullDescPoints: string[];
   highlight: string;
   benefits: string[];
   deliverables: string[];
@@ -332,7 +335,20 @@ export const SERVICES_DATA: ServiceItem[] = [
     category: 'compliance',
     title: 'FSSAI Food Safety Licensing & FoSCoS',
     shortDesc: 'Basic Registration, State License, and Central FSSAI License for food manufacturers, cloud kitchens, and traders.',
-    fullDesc: 'Complete food regulatory certification under the Food Safety and Standards Authority of India (FSSAI). We analyze your production capacity, premises, and distribution reach to secure the appropriate license tier without rejections or prolonged delays.',
+    shortDescPoints: [
+      'Basic Registration, State License & Central FSSAI licensing via FoSCoS',
+      'Mandatory legal compliance preventing penalties up to ₹5 Lakhs',
+      'Essential for selling on Swiggy, Zomato, Amazon, Blinkit & retail stores',
+      'Includes FSMS plan, food/water lab testing & annual return advisory'
+    ],
+    fullDesc: 'Complete food regulatory certification under the Food Safety and Standards Authority of India (FSSAI).',
+    fullDescPoints: [
+      'Complete food regulatory certification under the Food Safety and Standards Authority of India (FSSAI)',
+      'Covers Basic Registration (Form A), State License (Form B), and Central FSSAI License tiers',
+      'Thorough capacity, premises, and distribution analysis to prevent portal rejections or delays',
+      'Mandatory for food manufacturers, cloud kitchens, bakeries, traders, and Swiggy/Zomato/Amazon sellers',
+      'Includes guidance on food & water lab testing, FSMS recall plans, and annual inspection readiness'
+    ],
     highlight: '100% FoSCoS Approval Guarantee',
     benefits: [
       'Mandatory legal compliance preventing hefty fines up to ₹5 Lakhs',
@@ -361,7 +377,20 @@ export const SERVICES_DATA: ServiceItem[] = [
     category: 'compliance',
     title: 'GST Registration & Return Advisory',
     shortDesc: 'New GSTIN registration, LUT for exporters, monthly GSTR-1 / 3B filing, and input tax credit (ITC) reconciliation.',
-    fullDesc: 'Seamless Goods and Services Tax (GST) registration and ongoing advisory for proprietorships, partnerships, LLPs, and Private Limited companies. Ensure continuous compliance, avoid interest penalties, and maximize legitimate ITC claims.',
+    shortDescPoints: [
+      'New GSTIN registration for Proprietorship, Partnership, LLP & Pvt Ltd',
+      'Legal authorization for interstate sales, current accounts & payment gateways',
+      'Zero-rated export LUT setup, GSTR-1 / 3B filing & ITC reconciliation',
+      'Includes free 1-month initial GST return filing support'
+    ],
+    fullDesc: 'Seamless Goods and Services Tax (GST) registration and ongoing advisory for businesses across India.',
+    fullDescPoints: [
+      'Seamless Goods & Services Tax (GST) registration for proprietorships, partnerships, LLPs, and Pvt Ltd companies',
+      'Legally enables interstate sales, B2B tax invoicing, current bank accounts, and payment gateways',
+      'Includes HSN/SAC classification, invoice formatting, and Letter of Undertaking (LUT) for exporters',
+      'Accurate GSTR-1 / GSTR-3B return filing and ITC reconciliation to prevent penalties and supplier mismatches',
+      'Comes with complimentary 1-month initial GST return filing assistance'
+    ],
     highlight: 'Hassle-Free GSTIN within 3–5 Days',
     benefits: [
       'Legal authorization to sell goods and services across state borders',
@@ -390,7 +419,20 @@ export const SERVICES_DATA: ServiceItem[] = [
     category: 'compliance',
     title: 'Udyam (MSME), IEC & Trade Licenses',
     shortDesc: 'Instant Udyam MSME certification, DGFT Import Export Code (IEC), Shop & Establishment, and priority sector eligibility.',
-    fullDesc: 'Establish your legal MSME status and international trade credentials within days. Udyam certification unlocks 50% trademark fee rebates, delayed payment protection via Samadhaan, and eligibility for Central & Tamil Nadu government schemes, alongside DGFT IEC for global exports.',
+    shortDescPoints: [
+      'Official Ministry of MSME Udyam Certificate with QR verification in 1–2 days',
+      'DGFT Import Export Code (IEC) & AD Code guidance for global trade',
+      'Unlocks 50% Trademark fee subsidy & Central/TN Govt loan eligibility',
+      'Delayed payment protection under MSME Samadhaan & Shop/Trade licensing'
+    ],
+    fullDesc: 'Establish your legal MSME status and international trade credentials within days.',
+    fullDescPoints: [
+      'Official Ministry of MSME Udyam Registration Certificate with QR verification & accurate NIC codes',
+      'Unlocks eligibility for Central & Tamil Nadu Government loan subsidies, priority credit, and power concessions',
+      'Provides 50% government rebate on Trademark/Patent filing fees and MSME Samadhaan payment protection',
+      'DGFT Import Export Code (IEC) registration with AD Code and export LUT guidance for international trade',
+      'Includes Shop & Establishment and local Trade License filing support'
+    ],
     highlight: 'Essential Foundation for All Businesses',
     benefits: [
       'Official MSME Udyam Certificate with QR verification in 1–2 days',
@@ -418,7 +460,20 @@ export const SERVICES_DATA: ServiceItem[] = [
     category: 'compliance',
     title: 'Trademark, ISO & Company Incorporation',
     shortDesc: 'Brand name & logo Trademark (TM) filing, ISO 9001/22000/HACCP certification, and Proprietorship / Partnership / Pvt Ltd setup.',
-    fullDesc: 'Protect your brand identity and build enterprise credibility with Trademark registration across all 45 Nice classes, ISO quality & food-safety certifications (ISO 9001, ISO 22000, GMP), and seamless entity registration including Partnership Deeds, LLP, and Private Limited incorporation.',
+    shortDescPoints: [
+      'Brand name & logo Trademark (TM) filing across all 45 Nice classes',
+      '50% statutory Govt fee rebate on Trademark filing via Udyam MSME',
+      'Accredited ISO 9001, ISO 22000 & HACCP certification for B2B tenders',
+      'Complete MCA registration for Pvt Ltd, LLP & Partnership firms'
+    ],
+    fullDesc: 'Protect your brand identity and build enterprise credibility with Trademark, ISO, and company setup.',
+    fullDescPoints: [
+      'End-to-end brand name and logo Trademark (TM-A) filing across all 45 Nice classes with conflict search',
+      'Instant ™ symbol usage authorization plus 50% statutory fee reduction for Udyam MSME holders',
+      'Accredited ISO 9001 (Quality), ISO 22000 (Food Safety), HACCP & GMP certifications for tenders and retail chains',
+      'Complete entity incorporation including Proprietorship, Partnership Deed drafting, LLP, and Private Limited MCA setup',
+      'Covers PAN, TAN, MOA/AOA preparation, and statutory registration documentation'
+    ],
     highlight: '50% Govt Fee Rebate for MSMEs',
     benefits: [
       'Legal ownership & nationwide protection for your brand name and logo',
@@ -447,7 +502,21 @@ export const SERVICES_DATA: ServiceItem[] = [
     category: 'compliance',
     title: 'Class 3 DSC USB Token (Signing + Encryption)',
     shortDesc: 'FIPS-compliant Class 3 Combo Digital Signature Certificate USB token supporting both Signing and Encryption across all government and private online portals.',
-    fullDesc: 'Acquire a CCA-licensed Class 3 Combo Digital Signature Certificate (Signing + Encryption) provisioned on a tamper-resistant FIPS-compliant cryptographic USB hardware token. Legally recognized under the Information Technology Act, 2000, this single unified token authorizes legally binding electronic signatures and end-to-end encrypted data transmission across all Government portals—including MCA, GST, Income Tax, EPFO, DGFT/IEC, GeM, and e-Tendering—as well as private and corporate online document signing, PDF authentication, and banking compliance.',
+    shortDescPoints: [
+      'CCA-licensed Class 3 Combo DSC supporting both Digital Signing & Encryption',
+      'Accepted on all Govt portals: MCA, GST, Income Tax, EPFO, DGFT, GeM & e-Tenders',
+      'Valid for private & corporate online signing: PDF contracts, invoices & legal deeds',
+      'Issued on a FIPS-compliant USB hardware token via fast paperless video eKYC'
+    ],
+    fullDesc: 'Acquire a CCA-licensed Class 3 Combo Digital Signature Certificate (Signing + Encryption) on a FIPS-compliant USB hardware token.',
+    fullDescPoints: [
+      'CCA-licensed Class 3 Combo Digital Signature Certificate combining both Digital Signing and End-to-End Encryption',
+      'Provisioned on a tamper-resistant, FIPS-compliant cryptographic USB hardware token (Plug & Play)',
+      'Legally valid under the Information Technology Act, 2000 across all Central & State Government portals',
+      'Seamless compatibility with MCA, GST, Income Tax, EPFO, DGFT/IEC, GeM, e-Procurement & e-Tendering portals',
+      'Ideal for private & corporate online signing including PDF contracts, tax invoices, banking mandates & board filings',
+      'Fast 1–2 day issuance via paperless Aadhaar/PAN OTP and 20-second video eKYC verification'
+    ],
     highlight: 'Class 3 Combo · Signing & Encryption',
     benefits: [
       'Dual-purpose Class 3 Combo certificate supporting both Digital Signing and End-to-End Encryption',
@@ -471,12 +540,69 @@ export const SERVICES_DATA: ServiceItem[] = [
     image: dscUsbTokenImg
   },
   {
+    id: 'tn-govt-tenders',
+    catalogIds: ['tn_govt_tenders'],
+    category: 'compliance',
+    title: 'Tamil Nadu Govt e-Tenders & Bid Filing',
+    shortDesc: 'End-to-end e-Tender registration, technical & financial BoQ preparation, and online bid submission for TN Highways, DRDA, Fisheries, TASMAC, PWD & Municipal departments.',
+    shortDescPoints: [
+      'End-to-end filing across TN Highways, DRDA, Fisheries, TASMAC, PWD & Municipalities',
+      'Bidder enrollment on tntenders.gov.in, tender search & eligibility verification',
+      'Technical Cover compilation, Financial BoQ (.xls) prep, EMD & encrypted bid upload',
+      'Includes DSC portal mapping (Class 3 DSC USB Token priced separately at ₹5,000)'
+    ],
+    fullDesc: 'Complete Tamil Nadu Government e-Tender participation and bid submission support via tntenders.gov.in.',
+    fullDescPoints: [
+      'Covers major Tamil Nadu Government departments: Highways, DRDA, Fisheries, TASMAC, PWD, TWAD Board, Municipalities & State PSUs',
+      'Complete bidder enrollment and vendor profile setup on the official TN e-Procurement portal (tntenders.gov.in)',
+      'Tender discovery, eligibility scrutiny, pre-bid query drafting, and corrigendum monitoring',
+      'Accurate Technical Cover compilation, Financial BoQ (.xls) formatting, and checklist verification',
+      'EMD / tender fee challan payment guidance, digital bid encryption, and timely online submission receipt',
+      'Includes Class 3 DSC driver setup & portal mapping (Mandatory Class 3 Combo DSC USB Token is priced separately at ₹5,000)'
+    ],
+    highlight: 'Highways · DRDA · Fisheries · TASMAC',
+    benefits: [
+      'Complete e-Tender filing across TN Highways, DRDA, Fisheries, TASMAC, PWD, TWAD & Municipalities',
+      'Bidder enrollment on tntenders.gov.in, tender discovery, eligibility audit & pre-bid query drafting',
+      'Accurate Technical Cover & Financial BoQ (.xls) preparation, EMD / tender fee guidance & encrypted bid upload',
+      'Class 3 Combo DSC (Signing + Encryption) driver setup & portal mapping included (DSC USB Token priced separately at ₹5,000)'
+    ],
+    deliverables: [
+      'TN e-Procurement Portal (tntenders.gov.in) Bidder Registration & Vendor Profile Setup',
+      'Tender Eligibility Assessment, Technical Cover Document Compilation & Checklist Audit',
+      'Financial Bid / BoQ Sheet Validation & Digital Signing / Encryption Support',
+      'EMD & Tender Fee Online Payment Guidance, Bid Freeze Receipt & Corrigendum Alerts',
+      'Class 3 DSC USB Token Portal Mapping & Browser Configuration (DSC Token billed separately — ₹5,000)'
+    ],
+    estimatedDays: '2–5 Working Days',
+    requiredDocs: [
+      'Class 3 Combo DSC USB Token — Signing + Encryption (Mandatory; available separately at ₹5,000)',
+      'PAN Card, GSTIN Registration & Udyam (MSME) Certificate (for eligible EMD exemptions)',
+      'Department Contractor Registration / Solvency Certificate / Prior Work Experience & Completion Proofs',
+      'Audited Turnover / Balance Sheet (Last 3 Years), Cancelled Bank Cheque & Authorized Signatory Letter'
+    ],
+    image: tnTendersDeskImg
+  },
+  {
     id: 'ecommerce-web',
     catalogIds: ['ecommerce'],
     category: 'web',
     title: 'Custom E-Commerce & Business Websites',
     shortDesc: 'Ultra-fast, mobile-responsive custom websites and e-commerce stores integrated with Razorpay, Cashfree & UPI.',
-    fullDesc: 'We build high-converting digital storefronts tailored to Indian consumer habits. Optimized for blazing-fast mobile load times, instant UPI checkout, inventory management, and automated shipping sync with Shiprocket, Delhivery, and India Post.',
+    shortDescPoints: [
+      'Mobile-first custom e-commerce storefront with sub-1.2s load performance',
+      'Integrated Indian payment gateways: Razorpay, PhonePe, Cashfree & instant UPI',
+      'Zero monthly platform commissions with full inventory & order admin panel',
+      'Automated WhatsApp order alerts & shipping sync (Shiprocket / Delhivery)'
+    ],
+    fullDesc: 'High-converting custom websites and digital storefronts engineered for Indian consumers.',
+    fullDescPoints: [
+      'Custom mobile-responsive e-commerce and business web applications engineered for Indian shoppers',
+      'Lightning-fast load times under 1.2 seconds with zero recurring marketplace commissions',
+      'End-to-end payment gateway integration supporting UPI, Cards, NetBanking & COD (Razorpay, Cashfree, PhonePe)',
+      'Complete product catalog management, inventory admin dashboard, and SSL-secured cloud hosting',
+      'Automated WhatsApp order confirmation and shipping integration with Shiprocket, Delhivery & India Post'
+    ],
     highlight: 'Instant UPI & Payment Gateway Integration',
     benefits: [
       'Lightning-fast page load times under 1.2s for maximum conversions',
@@ -505,7 +631,20 @@ export const SERVICES_DATA: ServiceItem[] = [
     category: 'automation',
     title: 'WhatsApp Cloud API & Digital Marketing',
     shortDesc: 'Automated WhatsApp product catalogs, verified broadcast campaigns, SEO & Google Business Profile growth.',
-    fullDesc: 'Harness India’s most influential communication and discovery channels. We set up Meta-approved WhatsApp Cloud API, build conversational auto-responders for customer inquiries, showcase your interactive product catalog, and optimize local SEO & Google Business Profiles for consistent inbound leads.',
+    shortDescPoints: [
+      'Meta-approved WhatsApp Cloud API setup & verified Business Manager account',
+      'Interactive product catalog, automated inquiry replies & approved templates',
+      'Local SEO & Google Business Profile optimization for high-intent inbound leads',
+      'Direct lead sync to Google Sheets or CRM with multi-agent team dashboard'
+    ],
+    fullDesc: 'Meta-approved WhatsApp Cloud API automation, catalog commerce, and local SEO growth engine.',
+    fullDescPoints: [
+      'Official Meta-approved WhatsApp Cloud API configuration with high-throughput verified broadcast limits',
+      'Interactive WhatsApp product catalog setup synchronized with your services and pricing',
+      'Conversational auto-responders that automate up to 80% of routine customer pricing and inquiry messages',
+      'Google Business Profile optimization and local SEO setup for consistent organic discovery',
+      'Direct lead capture synced to Google Sheets or CRM plus staff onboarding for multi-agent access'
+    ],
     highlight: '98% Open Rate Marketing Engine',
     benefits: [
       'Automate 80% of routine customer pricing and catalog inquiries',
