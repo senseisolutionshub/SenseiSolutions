@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { LOAN_SCHEMES_DATA, LoanScheme } from '../data/servicesData';
+import { CATEGORY_SEO } from '../data/seoData';
+import { applyCategorySeo, applySeoMetadata, getCanonicalOrigin } from '../utils/seoManager';
 import {
   Landmark,
   Calculator,
@@ -30,11 +32,30 @@ export const SchemesDirectory: React.FC<SchemesDirectoryProps> = ({
   const [activeScheme, setActiveScheme] = useState<LoanScheme | null>(null);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const sharedScheme = params.get('scheme');
+    if (sharedScheme) {
+      const matched = LOAN_SCHEMES_DATA.find((s) => s.id === sharedScheme);
+      if (matched) {
+        setActiveScheme(matched);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
     if (!activeScheme) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    applySeoMetadata({
+      title: `${activeScheme.acronym} (${activeScheme.maxSubsidy}) | Sensei Solutions`,
+      description: activeScheme.metaDescription,
+      keywords: [activeScheme.acronym, activeScheme.fullName, ...activeScheme.sectors, 'Sensei Solutions'],
+      canonicalUrl: `${getCanonicalOrigin()}/?scheme=${encodeURIComponent(activeScheme.id)}#loan-schemes`,
+    });
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveScheme(null);
+      if (e.key === 'Escape') handleCloseScheme();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
@@ -42,6 +63,18 @@ export const SchemesDirectory: React.FC<SchemesDirectoryProps> = ({
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [activeScheme]);
+
+  const handleCloseScheme = () => {
+    setActiveScheme(null);
+    applySeoMetadata();
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('scheme')) {
+        url.searchParams.delete('scheme');
+        window.history.replaceState({}, '', url.toString());
+      }
+    }
+  };
 
   const filteredSchemes = LOAN_SCHEMES_DATA.filter((scheme) => {
     const matchesLevel = levelFilter === 'all' || scheme.level === levelFilter;
@@ -85,7 +118,7 @@ export const SchemesDirectory: React.FC<SchemesDirectoryProps> = ({
                 Subsidised Government Loan Schemes ({LOAN_SCHEMES_DATA.length} Programs)
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                End-to-end DPR preparation, portal submission, DIC/TIIC/KVIC liaison & bank sanctions across {tnCount} Tamil Nadu State and {centralCount} Central Government schemes.
+                {CATEGORY_SEO.schemes.metaDescription}
               </p>
             </div>
 
@@ -118,7 +151,15 @@ export const SchemesDirectory: React.FC<SchemesDirectoryProps> = ({
 
               <button
                 type="button"
-                onClick={() => setIsDirectoryOpen((prev) => !prev)}
+                onClick={() => {
+                  const next = !isDirectoryOpen;
+                  setIsDirectoryOpen(next);
+                  if (next) {
+                    applyCategorySeo('schemes');
+                  } else {
+                    applySeoMetadata();
+                  }
+                }}
                 aria-expanded={isDirectoryOpen}
                 className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-emerald-900 hover:bg-emerald-800 rounded-lg transition-colors cursor-pointer shadow-xs"
               >
@@ -350,7 +391,7 @@ export const SchemesDirectory: React.FC<SchemesDirectoryProps> = ({
             aria-modal="true"
             onClick={(e) => {
               if (e.target === e.currentTarget) {
-                setActiveScheme(null);
+                handleCloseScheme();
               }
             }}
             className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4"
@@ -379,7 +420,7 @@ export const SchemesDirectory: React.FC<SchemesDirectoryProps> = ({
               </div>
               <button
                 type="button"
-                onClick={() => setActiveScheme(null)}
+                onClick={handleCloseScheme}
                 className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 cursor-pointer"
                 aria-label="Close scheme modal"
               >
@@ -441,7 +482,7 @@ export const SchemesDirectory: React.FC<SchemesDirectoryProps> = ({
                   type="button"
                   onClick={() => {
                     const calcId = activeScheme.calculatorId!;
-                    setActiveScheme(null);
+                    handleCloseScheme();
                     onSimulateScheme(calcId);
                   }}
                   className="px-4 py-2 text-xs font-semibold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 rounded-lg cursor-pointer flex items-center gap-1.5"
@@ -454,7 +495,7 @@ export const SchemesDirectory: React.FC<SchemesDirectoryProps> = ({
                 type="button"
                 onClick={() => {
                   const s = activeScheme;
-                  setActiveScheme(null);
+                  handleCloseScheme();
                   onInquireScheme(s);
                 }}
                 className="px-5 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5"

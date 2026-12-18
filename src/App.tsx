@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ServicesBento } from './components/ServicesBento';
@@ -16,10 +16,19 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ConsultationModal } from './components/ConsultationModal';
 import { ServiceItem, LoanScheme } from './data/servicesData';
+import { applySeoMetadata, injectStructuredData } from './utils/seoManager';
 import { MessageSquare } from 'lucide-react';
 import greenLeafyBg from './assets/images/green_leafy_bg_1794541342469.jpg';
 
 export default function App() {
+  useEffect(() => {
+    injectStructuredData();
+    const params = new URLSearchParams(window.location.search);
+    if (!params.has('service') && !params.has('category') && !params.has('scheme')) {
+      applySeoMetadata();
+    }
+  }, []);
+
   const [isConsultationOpen, setIsConsultationOpen] = useState(false);
   const [modalInitialData, setModalInitialData] = useState<{
     serviceName?: string;

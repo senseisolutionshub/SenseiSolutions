@@ -3,6 +3,7 @@ export interface CatalogServiceItem {
   metaId: string;
   name: string;
   description: string;
+  metaDescription: string;
   price: number;
   timeline: string;
   category: 'Certification' | 'Trade Cert' | 'Govt Tenders' | 'Website & Marketing' | 'Subsidised Loan';
@@ -27,6 +28,8 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
       '✓ Mandatory for food units with Rs. 12L–Rs. 20Cr annual turnover',
       '✓ Turnaround: 15–20 working days',
     ].join('\n'),
+    metaDescription:
+      'Apply for FSSAI State Food Safety License (Form-B) via FoSCoS with FSMS plan, plant blueprint & lab compliance for ₹12L–₹20Cr turnover units.',
     price: 7500,
     timeline: '15–20 Days',
     category: 'Certification',
@@ -49,6 +52,8 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
       '✓ Essential for Swiggy, Zomato, Amazon & local retail onboarding',
       '✓ Turnaround: 3–5 working days',
     ].join('\n'),
+    metaDescription:
+      'Get 14-digit FSSAI Basic Food Registration (Form A) in 3–5 days for cloud kitchens, home bakers, and food startups under ₹12 Lakhs turnover.',
     price: 1800,
     timeline: '3–5 Days',
     category: 'Certification',
@@ -71,6 +76,8 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
       '✓ Includes 1-month initial GSTR-1 / GSTR-3B return filing support',
       '✓ Turnaround: 3–5 working days',
     ].join('\n'),
+    metaDescription:
+      'Fast GSTIN registration in 3–5 days with HSN/SAC code setup, invoice templates, and complimentary 1-month GSTR-1 & GSTR-3B return filing.',
     price: 3000,
     timeline: '3–5 Days',
     category: 'Certification',
@@ -93,6 +100,8 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
       '✓ Enables 50% Trademark fee rebate & MSME Samadhaan payment protection',
       '✓ Turnaround: 1–2 working days',
     ].join('\n'),
+    metaDescription:
+      'Register your business on Ministry of MSME Udyam portal in 1–2 days with QR certificate to unlock govt loan subsidies and 50% Trademark rebates.',
     price: 1200,
     timeline: '1–2 Days',
     category: 'Certification',
@@ -115,6 +124,8 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
       '✓ Accepted for private & corporate online PDF signing, invoices & contracts',
       '✓ Fast paperless video eKYC issuance & driver setup · Turnaround: 1–2 working days',
     ].join('\n'),
+    metaDescription:
+      'Get Class 3 Combo DSC USB Token (Signing + Encryption) with FIPS token and fast video eKYC for MCA, GST, Income Tax, DGFT, GeM & e-Tenders.',
     price: 5000,
     timeline: '1–2 Days',
     category: 'Certification',
@@ -137,6 +148,8 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
       '✓ Mandatory for cross-border trade, customs clearance & foreign remittance',
       '✓ Turnaround: 2–3 working days',
     ].join('\n'),
+    metaDescription:
+      'Obtain DGFT Import Export Code (IEC) in 2–3 days along with AD Code port linking and GST LUT export guidance for global shipping & remittances.',
     price: 3500,
     timeline: '2–3 Days',
     category: 'Trade Cert',
@@ -159,6 +172,8 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
       '✓ EMD/tender fee challan guidance, encrypted online bid upload & corrigendum tracking',
       '✓ Includes DSC portal mapping (Mandatory Class 3 Combo DSC USB Token priced separately at ₹5,000) · Turnaround: 2–5 working days',
     ].join('\n'),
+    metaDescription:
+      'File Tamil Nadu Govt e-Tenders (Highways, DRDA, Fisheries, TASMAC, PWD) via tntenders.gov.in with BoQ prep & upload. Class 3 DSC priced separately.',
     price: 10000,
     timeline: '2–5 Days',
     category: 'Govt Tenders',
@@ -181,6 +196,8 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
       '✓ Includes 1-year SSL cloud hosting, zero commissions & WhatsApp order alerts',
       '✓ Turnaround: 10–14 days',
     ].join('\n'),
+    metaDescription:
+      'Launch a custom mobile e-commerce website with Razorpay, Cashfree & UPI payments, inventory admin, SSL cloud hosting, and WhatsApp order alerts.',
     price: 24000,
     timeline: '10–14 Days',
     category: 'Website & Marketing',
@@ -203,6 +220,8 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
       '✓ Local SEO & Google Business Profile optimization with CRM/Sheets lead sync',
       '✓ Turnaround: 3–5 working days',
     ].join('\n'),
+    metaDescription:
+      'Set up official Meta WhatsApp Cloud API, interactive catalogs, automated customer replies, CRM lead sync, and Google Business Profile local SEO.',
     price: 6500,
     timeline: '3–5 Days',
     category: 'Website & Marketing',
@@ -225,6 +244,8 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
       '✓ End-to-end KVIC, DIC & PSU bank coordination through loan sanction',
       '✓ Turnaround: 7–14 days',
     ].join('\n'),
+    metaDescription:
+      'Prepare bankable 5-year DPRs and portal filings for PMFME (35% subsidy up to ₹10L) and PMEGP (15%–35% margin money) with KVIC/DIC bank liaison.',
     price: 15000,
     timeline: '7–14 Days',
     category: 'Subsidised Loan',
@@ -247,6 +268,8 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
       '✓ Full DIC, TIIC & Task Force committee presentation and bank sanction liaison',
       '✓ Turnaround: 10–15 days',
     ].join('\n'),
+    metaDescription:
+      'Complete TN NEEDS (25% + 3% interest) & AABCS (35% + 6% interest) project reports, CMA projections, and DIC/TIIC Task Force liaison.',
     price: 15000,
     timeline: '10–15 Days',
     category: 'Subsidised Loan',
@@ -269,6 +292,8 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
       '✓ Includes CGTMSE collateral-free credit guarantee structuring up to Rs. 5 Crore',
       '✓ Turnaround: 5–7 days',
     ].join('\n'),
+    metaDescription:
+      'Draft bank-ready DPR & CMA reports for TN UYEGP (25% state subsidy), PMMY MUDRA collateral-free loans up to ₹20L, and CGTMSE up to ₹5 Crore.',
     price: 15000,
     timeline: '5–7 Days',
     category: 'Subsidised Loan',

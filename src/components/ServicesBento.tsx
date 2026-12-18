@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { SERVICES_DATA, ServiceItem } from '../data/servicesData';
 import { CATALOG_SERVICES } from '../data/catalogData';
+import { CATEGORY_SEO } from '../data/seoData';
+import { applyCategorySeo, applySeoMetadata, getCanonicalOrigin } from '../utils/seoManager';
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -201,10 +203,17 @@ export const ServicesBento: React.FC<ServicesBentoProps> = ({ onSelectService })
   const [activeCategory, setActiveCategory] = useState<'all' | 'compliance' | 'digital'>('all');
   const [expandedService, setExpandedService] = useState<ServiceItem | null>(null);
 
-  // Open shared ?service=<id> deep link directly in viewport
+  // Open shared ?service=<id> or ?category=<cat> deep link directly in viewport
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const sharedId = params.get('service');
+    const sharedCat = params.get('category');
+
+    if (sharedCat === 'compliance' || sharedCat === 'digital' || sharedCat === 'all') {
+      setActiveCategory(sharedCat);
+      applyCategorySeo(sharedCat);
+    }
+
     if (sharedId) {
       const matched = SERVICES_DATA.find((s) => s.id === sharedId);
       if (matched) {
@@ -213,11 +222,24 @@ export const ServicesBento: React.FC<ServicesBentoProps> = ({ onSelectService })
     }
   }, []);
 
-  // Lock background scroll and support Escape key when service popup is open
+  // Lock background scroll, support Escape key, and sync service SEO tags when modal is open
   useEffect(() => {
     if (!expandedService) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    const matchedCatalog = expandedService.catalogIds?.length
+      ? CATALOG_SERVICES.find((c) => expandedService.catalogIds!.includes(c.id))
+      : undefined;
+
+    applySeoMetadata({
+      title: expandedService.metaTitle,
+      description: expandedService.metaDescription,
+      keywords: expandedService.keywords,
+      canonicalUrl: `${getCanonicalOrigin()}/?service=${encodeURIComponent(expandedService.id)}`,
+      ogImage: matchedCatalog?.imagePath || expandedService.image,
+      ogImageAlt: expandedService.title,
+    });
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -232,8 +254,23 @@ export const ServicesBento: React.FC<ServicesBentoProps> = ({ onSelectService })
     };
   }, [expandedService]);
 
+  const handleCategoryChange = (cat: 'all' | 'compliance' | 'digital') => {
+    setActiveCategory(cat);
+    applyCategorySeo(cat);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      if (cat === 'all') {
+        url.searchParams.delete('category');
+      } else {
+        url.searchParams.set('category', cat);
+      }
+      window.history.replaceState({}, '', url.toString());
+    }
+  };
+
   const handleCloseModal = () => {
     setExpandedService(null);
+    applyCategorySeo(activeCategory);
     if (typeof window !== 'undefined') {
       const url = new URL(window.location.href);
       if (url.searchParams.has('service')) {
@@ -370,7 +407,7 @@ export const ServicesBento: React.FC<ServicesBentoProps> = ({ onSelectService })
               Business Certifications, Website Development & Marketing
             </h2>
             <p className="text-sm sm:text-base text-slate-700 mt-2">
-              Build an airtight regulatory foundation with FSSAI, GST, Udyam MSME, IEC & Trademark certifications first, then scale revenue with custom websites and WhatsApp marketing.
+              {(CATEGORY_SEO[activeCategory] || CATEGORY_SEO.all).metaDescription}
             </p>
           </div>
 
@@ -383,7 +420,8 @@ export const ServicesBento: React.FC<ServicesBentoProps> = ({ onSelectService })
             ].map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setActiveCategory(tab.id as any)}
+                type="button"
+                onClick={() => handleCategoryChange(tab.id as 'all' | 'compliance' | 'digital')}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                   activeCategory === tab.id
                     ? 'bg-emerald-900 text-white shadow-xs'
@@ -409,7 +447,7 @@ export const ServicesBento: React.FC<ServicesBentoProps> = ({ onSelectService })
                     Statutory Certifications & Compliance Works
                   </h3>
                   <p className="text-xs text-slate-600">
-                    FSSAI Food Safety · GSTIN & Returns · Udyam MSME & DGFT IEC · Trademark & ISO · Class 3 DSC USB Token · TN Govt e-Tenders
+                    {CATEGORY_SEO.compliance.metaDescription}
                   </p>
                 </div>
               </div>
@@ -439,7 +477,7 @@ export const ServicesBento: React.FC<ServicesBentoProps> = ({ onSelectService })
                     Website Development & Digital Marketing
                   </h3>
                   <p className="text-xs text-slate-600">
-                    Custom E-Commerce Stores (UPI & Razorpay) · WhatsApp Cloud API · Product Catalogs & SEO
+                    {CATEGORY_SEO.digital.metaDescription}
                   </p>
                 </div>
               </div>

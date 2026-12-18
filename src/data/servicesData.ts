@@ -10,6 +10,9 @@ export interface ServiceItem {
   catalogIds?: string[];
   category: 'schemes' | 'compliance' | 'web' | 'automation';
   title: string;
+  metaTitle: string;
+  metaDescription: string;
+  keywords: string[];
   shortDesc: string;
   shortDescPoints: string[];
   fullDesc: string;
@@ -36,6 +39,7 @@ export interface LoanScheme {
   targetGroup: string;
   sectors: string[];
   summary: string;
+  metaDescription: string;
   keyDocs: string[];
   calculatorId?: 'pmfme' | 'pmegp' | 'needs' | 'aabcs' | 'uyegp' | 'tn_msme';
 }
@@ -56,6 +60,8 @@ export const LOAN_SCHEMES_DATA: LoanScheme[] = [
     sectors: ['Food Processing', 'Spices & Masala', 'Edible Oil', 'Bakery & Dairy', 'Grain Milling'],
     summary:
       'Flagship Central Govt scheme offering 35% capital subsidy on plant, machinery, and technical civil works for new or upgrading micro food processing units.',
+    metaDescription:
+      'Apply for PMFME 35% food processing capital subsidy up to ₹10 Lakhs with bankable 5-year DPR, MoFPI portal filing, and PSU bank coordination.',
     keyDocs: [
       'Aadhaar, PAN & Udyam Registration',
       'GST-verified Machinery Quotations',
@@ -79,6 +85,8 @@ export const LOAN_SCHEMES_DATA: LoanScheme[] = [
     sectors: ['Manufacturing', 'Agro & Food', 'Textiles', 'Engineering', 'Service Units'],
     summary:
       'Pan-India credit-linked subsidy for setting up new micro enterprises. Offers 35% (Rural Special), 25% (Rural General / Urban Special), or 15% (Urban General) margin money subsidy.',
+    metaDescription:
+      'Get 15%–35% PMEGP margin money subsidy up to ₹50L manufacturing & ₹20L service projects with KVIC/DIC DPR preparation and bank loan assistance.',
     keyDocs: [
       'Aadhaar, PAN & Educational Qualification Certificate',
       'Caste / Special Category Certificate (if applicable)',
@@ -102,6 +110,8 @@ export const LOAN_SCHEMES_DATA: LoanScheme[] = [
     sectors: ['Manufacturing', 'Food Processing', 'Packaging', 'Cold Storage', 'Eligible Services'],
     summary:
       'Premier Tamil Nadu State scheme for educated first-generation entrepreneurs establishing high-value manufacturing or service units with 25% subsidy up to ₹75L and 3% interest rebate.',
+    metaDescription:
+      'Apply for Tamil Nadu NEEDS scheme: 25% capital subsidy up to ₹75 Lakhs plus 3% interest subvention for first-generation graduates via DIC & TIIC.',
     keyDocs: [
       'TN Nativity / Residence Proof & Degree/Diploma/ITI Certificate',
       'First-Generation Entrepreneur Declaration',
@@ -125,6 +135,8 @@ export const LOAN_SCHEMES_DATA: LoanScheme[] = [
     sectors: ['Manufacturing', 'Industrial Units', 'Agro Processing', 'Logistics & Services', 'Trading (eligible)'],
     summary:
       'Transformative Tamil Nadu flagship scheme exclusively empowering SC/ST entrepreneurs with 35% capital subsidy up to ₹1.50 Crore plus a steep 6% interest subvention.',
+    metaDescription:
+      'Unlock Tamil Nadu AABCS scheme benefits: 35% capital subsidy up to ₹1.50 Crore plus 6% interest subvention for SC/ST entrepreneurs with DPR support.',
     keyDocs: [
       'Valid SC / ST Community Certificate (Tamil Nadu)',
       'Aadhaar, PAN, Udyam & Entity Incorporation Docs',
@@ -148,6 +160,8 @@ export const LOAN_SCHEMES_DATA: LoanScheme[] = [
     sectors: ['Small Manufacturing', 'Retail & Trading', 'Tailoring & Textiles', 'Service Centers', 'Food Units'],
     summary:
       'Accessible Tamil Nadu State scheme for micro businesses, retail, and small service/manufacturing units up to ₹15 Lakhs with 25% back-ended subsidy.',
+    metaDescription:
+      'Launch micro manufacturing or service units in Tamil Nadu under UYEGP with 25% state subsidy up to ₹3.75 Lakhs via DIC DPR & application filing.',
     keyDocs: [
       'Aadhaar, Ration Card / TN Residence Proof (min 3 yrs)',
       '8th Pass Transfer Certificate / Marksheet',
@@ -171,6 +185,8 @@ export const LOAN_SCHEMES_DATA: LoanScheme[] = [
     sectors: ['All Manufacturing', 'EV & Auto Components', 'Textiles', 'Food & Agro', 'Pharma & Packaging'],
     summary:
       'State industrial incentive offering 25% subsidy on eligible Plant & Machinery (across thrust sectors & backward blocks), LTPT electricity rebate, and generator/stamp duty concessions.',
+    metaDescription:
+      'Claim Tamil Nadu MSME 25% Plant & Machinery capital subsidy up to ₹1.50 Crore plus 20% LTPT power tariff rebate for 36 months with TANSIDCO/TIIC filing.',
     keyDocs: [
       'Udyam Certificate & Factory / PCB Consent',
       'Term Loan Sanction Letter & Chartered Engineer Valuation',
@@ -194,6 +210,8 @@ export const LOAN_SCHEMES_DATA: LoanScheme[] = [
     sectors: ['Carpentry & Woodwork', 'Pottery & Ceramics', 'Tailoring & Handloom', 'Blacksmith & Metal', 'Traditional Crafts'],
     summary:
       'Tamil Nadu state scheme supporting skilled artisans with working capital and machinery loans up to ₹3 Lakhs, 25% capital subsidy, and 5% interest subvention.',
+    metaDescription:
+      'Apply for Tamil Nadu Kalaignar Kaivinai Thittam artisan loans up to ₹3 Lakhs with 25% capital subsidy up to ₹50,000 and 5% interest subvention.',
     keyDocs: [
       'Aadhaar, TN Ration Card & Bank Passbook',
       'Artisan Trade Declaration / Experience Proof',
@@ -215,6 +233,8 @@ export const LOAN_SCHEMES_DATA: LoanScheme[] = [
     sectors: ['Retail & Wholesale', 'Small Manufacturing', 'Transport & Logistics', 'Food & Catering', 'Salons & Clinics'],
     summary:
       'Fast-track collateral-free term loans and working capital limits from PSU, private banks, and NBFCs for micro and small businesses across India.',
+    metaDescription:
+      'Get collateral-free PMMY MUDRA business loans up to ₹20 Lakhs (Shishu, Kishore, Tarun & Tarun Plus) with bankable CMA data and project reports.',
     keyDocs: [
       'KYC (Aadhaar, PAN) & Udyam Registration',
       'Last 6–12 Months Bank Statement',
@@ -236,6 +256,8 @@ export const LOAN_SCHEMES_DATA: LoanScheme[] = [
     sectors: ['Manufacturing', 'IT & Services', 'E-Commerce', 'Food Processing', 'Healthcare & Labs'],
     summary:
       'Enables MSMEs without immovable property collateral to raise substantial bank Term Loans and Cash Credit limits backed by SIDBI/Govt of India guarantee.',
+    metaDescription:
+      'Secure zero-collateral MSME term loans and CC/OD limits up to ₹5 Crore under CGTMSE guarantee cover with bankable DPR and CMA financial appraisal.',
     keyDocs: [
       'Udyam Registration & GSTIN (if applicable)',
       'Detailed Project Report (DPR) & 3-Year Financials / ITR',
@@ -257,6 +279,8 @@ export const LOAN_SCHEMES_DATA: LoanScheme[] = [
     sectors: ['Manufacturing', 'Services', 'Agri-Allied Activities', 'Trading'],
     summary:
       'Facilitates bank loans between ₹10 Lakhs and ₹1 Crore to at least one SC/ST and one Woman borrower per bank branch for greenfield enterprises.',
+    metaDescription:
+      'Apply for Stand-Up India greenfield business loans from ₹10 Lakhs to ₹1 Crore for women and SC/ST entrepreneurs with bank-ready DPR structuring.',
     keyDocs: [
       'Aadhaar, PAN & SC/ST Certificate (if applicable)',
       'Greenfield Project Report (DPR) & Udyam Certificate',
@@ -278,6 +302,8 @@ export const LOAN_SCHEMES_DATA: LoanScheme[] = [
     sectors: ['Carpentry', 'Goldsmith', 'Blacksmith', 'Pottery', 'Tailoring', 'Masonry & Basketry'],
     summary:
       'Collateral-free enterprise credit at 5% interest along with official PM Vishwakarma Certificate, skill upgradation stipend, and ₹15,000 toolkit e-voucher.',
+    metaDescription:
+      'Access PM Vishwakarma collateral-free loans up to ₹3 Lakhs at 5% fixed interest, ₹15,000 toolkit grant, and artisan certification across 18 trades.',
     keyDocs: [
       'Aadhaar linked to Mobile Number',
       'Ration Card / Family ID & Bank Account',
@@ -299,6 +325,8 @@ export const LOAN_SCHEMES_DATA: LoanScheme[] = [
     sectors: ['Cold Storage & Ripening', 'Warehousing & Silos', 'Sorting & Grading', 'Primary Processing', 'Supply Chain'],
     summary:
       'Medium-to-long term debt financing for post-harvest management infrastructure and community farming assets with 3% interest subvention and credit guarantee.',
+    metaDescription:
+      'Finance cold storage, warehousing, grading & agri-processing projects via AIF & NABARD with 3% interest subvention up to ₹2 Crore and CGTMSE cover.',
     keyDocs: [
       'Bankable DPR & Technical Feasibility Layout',
       'Land Ownership / Registered Long-Term Lease',
@@ -320,6 +348,8 @@ export const LOAN_SCHEMES_DATA: LoanScheme[] = [
     sectors: ['Retail & Trade', 'Transport Vehicles', 'Agri & Dairy', 'Small Workshops', 'Service Enterprises'],
     summary:
       'Tamil Nadu state corporation financing SC/ST entrepreneurs with 30% capital subsidy for self-employment, commercial vehicles, and micro industries.',
+    metaDescription:
+      'Apply for Tamil Nadu TAHDCO SC/ST entrepreneur schemes with 30% capital subsidy up to ₹3+ Lakhs for retail, vehicles, dairy, and service ventures.',
     keyDocs: [
       'TN SC/ST Community & Income Certificate',
       'Aadhaar, Ration Card & Driving License (if transport)',
@@ -334,6 +364,10 @@ export const SERVICES_DATA: ServiceItem[] = [
     catalogIds: ['fssai_basic', 'fssai_state'],
     category: 'compliance',
     title: 'FSSAI Food Safety Licensing & FoSCoS',
+    metaTitle: 'FSSAI Food License & FoSCoS Filing | Sensei Solutions',
+    metaDescription:
+      'Apply for FSSAI Basic, State, or Central food licenses via FoSCoS with FSMS plans, lab testing guidance, and inspection compliance for manufacturers & kitchens.',
+    keywords: ['FSSAI registration', 'FSSAI state license', 'FoSCoS filing', 'FSMS plan', 'Swiggy Zomato FSSAI'],
     shortDesc: 'Basic Registration, State License, and Central FSSAI License for food manufacturers, cloud kitchens, and traders.',
     shortDescPoints: [
       'Basic Registration, State License & Central FSSAI licensing via FoSCoS',
@@ -376,6 +410,10 @@ export const SERVICES_DATA: ServiceItem[] = [
     catalogIds: ['gst_reg'],
     category: 'compliance',
     title: 'GST Registration & Return Advisory',
+    metaTitle: 'GSTIN Registration & Return Filing | Sensei Solutions',
+    metaDescription:
+      'Get your GSTIN in 3–5 days with HSN/SAC setup, export LUT, GSTR-1 & GSTR-3B return filing, and ITC reconciliation for proprietorships, LLPs, and companies.',
+    keywords: ['GST registration', 'GSTIN filing', 'GSTR-1 GSTR-3B', 'export LUT', 'GST consultant Tamil Nadu'],
     shortDesc: 'New GSTIN registration, LUT for exporters, monthly GSTR-1 / 3B filing, and input tax credit (ITC) reconciliation.',
     shortDescPoints: [
       'New GSTIN registration for Proprietorship, Partnership, LLP & Pvt Ltd',
@@ -418,6 +456,10 @@ export const SERVICES_DATA: ServiceItem[] = [
     catalogIds: ['udyam', 'iec'],
     category: 'compliance',
     title: 'Udyam (MSME), IEC & Trade Licenses',
+    metaTitle: 'Udyam MSME, DGFT IEC & Trade License | Sensei Solutions',
+    metaDescription:
+      'Obtain official QR-verified Udyam MSME registration, DGFT Import Export Code (IEC), and trade licenses in 1–3 days to unlock subsidies and 50% TM fee rebates.',
+    keywords: ['Udyam MSME registration', 'DGFT IEC code', 'trade license Tamil Nadu', 'MSME certificate'],
     shortDesc: 'Instant Udyam MSME certification, DGFT Import Export Code (IEC), Shop & Establishment, and priority sector eligibility.',
     shortDescPoints: [
       'Official Ministry of MSME Udyam Certificate with QR verification in 1–2 days',
@@ -459,6 +501,10 @@ export const SERVICES_DATA: ServiceItem[] = [
     id: 'trademark-iso',
     category: 'compliance',
     title: 'Trademark, ISO & Company Incorporation',
+    metaTitle: 'Trademark, ISO & Company Incorporation | Sensei Solutions',
+    metaDescription:
+      'Protect your brand with Trademark TM-A filing (50% MSME fee rebate), ISO 9001/22000 & HACCP certification, and Pvt Ltd, LLP, or Partnership registration.',
+    keywords: ['Trademark registration', 'ISO 9001 22000', 'HACCP certification', 'Pvt Ltd LLP incorporation'],
     shortDesc: 'Brand name & logo Trademark (TM) filing, ISO 9001/22000/HACCP certification, and Proprietorship / Partnership / Pvt Ltd setup.',
     shortDescPoints: [
       'Brand name & logo Trademark (TM) filing across all 45 Nice classes',
@@ -501,6 +547,10 @@ export const SERVICES_DATA: ServiceItem[] = [
     catalogIds: ['dsc_token'],
     category: 'compliance',
     title: 'Class 3 DSC USB Token (Signing + Encryption)',
+    metaTitle: 'Class 3 DSC USB Token (Sign & Encrypt) | Sensei Solutions',
+    metaDescription:
+      'Buy CCA-licensed Class 3 Combo DSC USB tokens (₹5,000) for MCA, GST, Income Tax, DGFT, GeM, TN e-Tenders & corporate PDF signing with fast video eKYC.',
+    keywords: ['Class 3 DSC USB token', 'signing encryption DSC', 'e-Tender DSC', 'GST MCA digital signature'],
     shortDesc: 'FIPS-compliant Class 3 Combo Digital Signature Certificate USB token supporting both Signing and Encryption across all government and private online portals.',
     shortDescPoints: [
       'CCA-licensed Class 3 Combo DSC supporting both Digital Signing & Encryption',
@@ -544,6 +594,10 @@ export const SERVICES_DATA: ServiceItem[] = [
     catalogIds: ['tn_govt_tenders'],
     category: 'compliance',
     title: 'Tamil Nadu Govt e-Tenders & Bid Filing',
+    metaTitle: 'TN Govt e-Tenders & Bid Filing Desk | Sensei Solutions',
+    metaDescription:
+      'Complete Tamil Nadu e-Tender registration and bid filing (₹10,000) for Highways, DRDA, Fisheries, TASMAC, PWD & Municipalities. Class 3 DSC priced separately.',
+    keywords: ['Tamil Nadu Govt tenders', 'tntenders.gov.in', 'Highways DRDA Fisheries TASMAC tender', 'e-procurement bid filing'],
     shortDesc: 'End-to-end e-Tender registration, technical & financial BoQ preparation, and online bid submission for TN Highways, DRDA, Fisheries, TASMAC, PWD & Municipal departments.',
     shortDescPoints: [
       'End-to-end filing across TN Highways, DRDA, Fisheries, TASMAC, PWD & Municipalities',
@@ -588,6 +642,10 @@ export const SERVICES_DATA: ServiceItem[] = [
     catalogIds: ['ecommerce'],
     category: 'web',
     title: 'Custom E-Commerce & Business Websites',
+    metaTitle: 'Custom E-Commerce & UPI Websites | Sensei Solutions',
+    metaDescription:
+      'Build fast mobile e-commerce stores integrated with Razorpay, PhonePe, Cashfree, and UPI—complete with inventory admin, SSL hosting, and WhatsApp order alerts.',
+    keywords: ['custom ecommerce website', 'Razorpay UPI integration', 'D2C online store India', 'business website development'],
     shortDesc: 'Ultra-fast, mobile-responsive custom websites and e-commerce stores integrated with Razorpay, Cashfree & UPI.',
     shortDescPoints: [
       'Mobile-first custom e-commerce storefront with sub-1.2s load performance',
@@ -630,6 +688,10 @@ export const SERVICES_DATA: ServiceItem[] = [
     catalogIds: ['whatsapp_api'],
     category: 'automation',
     title: 'WhatsApp Cloud API & Digital Marketing',
+    metaTitle: 'WhatsApp Cloud API & Local SEO Setup | Sensei Solutions',
+    metaDescription:
+      'Automate customer inquiries with official Meta WhatsApp Cloud API, interactive catalogs, verified broadcasts, Google Business SEO, and CRM lead synchronization.',
+    keywords: ['WhatsApp Cloud API', 'WhatsApp catalog marketing', 'Google Business Profile SEO', 'CRM WhatsApp automation'],
     shortDesc: 'Automated WhatsApp product catalogs, verified broadcast campaigns, SEO & Google Business Profile growth.',
     shortDescPoints: [
       'Meta-approved WhatsApp Cloud API setup & verified Business Manager account',
