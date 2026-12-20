@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowRight, MessageSquare, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import heroBusinessGrowthImg from '../assets/images/hero_business_growth_1794337886858.jpg';
 
 interface HeroProps {
@@ -51,11 +52,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation }) => {
               </a>
 
               <button
+                type="button"
                 onClick={openWhatsApp}
+                aria-label="Chat on WhatsApp"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-slate-800 bg-white/90 hover:bg-white border border-slate-200 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
               >
-                <MessageSquare className="w-4 h-4 text-emerald-600" />
-                <span>WhatsApp (+91 82484 33141)</span>
+                <WhatsAppIcon className="w-5 h-5 shrink-0" />
+                <span>WhatsApp</span>
               </button>
             </div>
 
